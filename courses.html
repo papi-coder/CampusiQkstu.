@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusIQ — Courses & Campus | KsTU</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Exo+2:wght@300;400;500;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--blue:#3b82f6;--cyan:#06b6d4;--purple:#8b5cf6;--gold:#f59e0b;--green:#10b981;--red:#ef4444;--t1:#f0f4ff;--t2:#94a3b8;--t3:#475569}
+html{font-family:'Exo 2',sans-serif;background:#0a0a0f;color:#f0f4ff;overflow-x:hidden}
+body{min-height:100vh;background:linear-gradient(135deg,#0a0a0f 0%,#0d1117 50%,#0a0f1a 100%)}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;height:52px;display:flex;align-items:center;padding:0 1rem;gap:0.75rem;background:rgba(10,10,15,0.95);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,0.08)}
+.nav-logo{font-family:'Orbitron',sans-serif;font-weight:700;font-size:0.95rem;background:linear-gradient(135deg,#3b82f6,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;white-space:nowrap;flex-shrink:0;text-decoration:none}
+.nav-tabs{display:flex;gap:0.2rem;flex:1;overflow-x:auto;scrollbar-width:none}
+.nav-tabs::-webkit-scrollbar{display:none}
+.nav-tab{padding:0.3rem 0.7rem;border-radius:20px;font-size:0.72rem;cursor:pointer;white-space:nowrap;border:none;background:transparent;color:#94a3b8;transition:all 0.2s;font-family:'Exo 2',sans-serif;font-weight:500}
+.nav-tab:hover{background:rgba(255,255,255,0.05);color:#f0f4ff}
+.nav-tab.active{background:linear-gradient(135deg,rgba(59,130,246,0.25),rgba(6,182,212,0.2));color:#60c8ff;border:1px solid rgba(96,200,255,0.25)}
+.nav-r{display:flex;gap:0.5rem;align-items:center;flex-shrink:0}
+.nav-user{font-size:0.75rem;color:#475569}
+.back-btn{padding:0.3rem 0.75rem;border-radius:20px;border:1px solid rgba(255,255,255,0.1);background:transparent;color:#94a3b8;cursor:pointer;font-size:0.72rem;font-family:'Exo 2',sans-serif}
+.back-btn:hover{border-color:#3b82f6;color:#60c8ff}
+.section{display:none;padding:72px 1.25rem 2rem;max-width:1100px;margin:0 auto;animation:fadeIn 0.3s ease}
+.section.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.gc{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:1.1rem;transition:all 0.2s}
+.gc:hover{border-color:rgba(255,255,255,0.14)}
+.gc.blue{border-color:rgba(59,130,246,0.3);background:rgba(59,130,246,0.07)}
+.gc.green{border-color:rgba(16,185,129,0.3);background:rgba(16,185,129,0.07)}
+.gc.gold{border-color:rgba(245,158,11,0.3);background:rgba(245,158,11,0.07)}
+.gc.purple{border-color:rgba(139,92,246,0.3);background:rgba(139,92,246,0.07)}
+.gc.red{border-color:rgba(239,68,68,0.3);background:rgba(239,68,68,0.07)}
+.gc.cyan{border-color:rgba(6,182,212,0.3);background:rgba(6,182,212,0.07)}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0.875rem}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0.75rem}
+.sh{display:flex;align-items:center;gap:0.6rem;margin-bottom:1rem}
+.sh h2{font-family:'Orbitron',sans-serif;font-size:0.95rem;font-weight:600;white-space:nowrap}
+.sh-line{flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,0.08),transparent)}
+.badge{display:inline-block;padding:0.18rem 0.55rem;border-radius:20px;font-size:0.65rem;font-weight:600;text-transform:uppercase;letter-spacing:0.04em}
+.bb{background:rgba(59,130,246,0.18);color:#60c8ff;border:1px solid rgba(59,130,246,0.3)}
+.bg{background:rgba(16,185,129,0.18);color:#34d399;border:1px solid rgba(16,185,129,0.3)}
+.bgo{background:rgba(245,158,11,0.18);color:#fcd34d;border:1px solid rgba(245,158,11,0.3)}
+.br{background:rgba(239,68,68,0.18);color:#fca5a5;border:1px solid rgba(239,68,68,0.3)}
+.bp{background:rgba(139,92,246,0.18);color:#c4b5fd;border:1px solid rgba(139,92,246,0.3)}
+.bc{background:rgba(6,182,212,0.18);color:#22d3ee;border:1px solid rgba(6,182,212,0.3)}
+.btn{padding:0.5rem 1.1rem;border-radius:20px;cursor:pointer;font-family:'Exo 2',sans-serif;font-size:0.82rem;font-weight:500;transition:all 0.2s;border:none}
+.btn-p{background:linear-gradient(135deg,#3b82f6,#06b6d4);color:#fff}
+.btn-p:hover{opacity:0.85;transform:translateY(-1px)}
+.btn-g{background:linear-gradient(135deg,#10b981,#06b6d4);color:#fff}
+.btn-g:hover{opacity:0.85}
+.btn-o{background:transparent;border:1px solid rgba(255,255,255,0.12);color:#94a3b8}
+.btn-o:hover{border-color:#3b82f6;color:#60c8ff}
+.btn-r{background:rgba(239,68,68,0.15);border:1px solid rgba(239,68,68,0.3);color:#fca5a5}
+.btn-r:hover{background:rgba(239,68,68,0.25)}
+.prog-bar{height:6px;background:#1e293b;border-radius:3px;overflow:hidden;margin-top:6px}
+.prog-fill{height:100%;border-radius:3px;transition:width 1s ease}
+.course-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:1rem;transition:all 0.25s;cursor:pointer;position:relative;overflow:hidden}
+.course-card:hover{border-color:rgba(59,130,246,0.4);transform:translateY(-2px)}
+.course-card.enrolled{border-color:rgba(16,185,129,0.4) !important;background:rgba(16,185,129,0.06) !important}
+.course-card.enrolled::before{content:'✓ ENROLLED';position:absolute;top:0.65rem;right:0.65rem;background:rgba(16,185,129,0.2);color:#34d399;border:1px solid rgba(16,185,129,0.3);border-radius:20px;font-size:0.6rem;font-weight:700;padding:0.15rem 0.5rem;letter-spacing:0.05em;z-index:1}
+.course-card.interested{border-color:rgba(245,158,11,0.4) !important;background:rgba(245,158,11,0.06) !important}
+.course-card.interested::before{content:'★ INTERESTED';position:absolute;top:0.65rem;right:0.65rem;background:rgba(245,158,11,0.2);color:#fcd34d;border:1px solid rgba(245,158,11,0.3);border-radius:20px;font-size:0.6rem;font-weight:700;padding:0.15rem 0.5rem;letter-spacing:0.05em;z-index:1}
+.modal-bg{display:none;position:fixed;inset:0;z-index:300;background:rgba(0,0,0,0.85);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:1rem}
+.modal-bg.open{display:flex}
+.modal{background:#0d1117;border:1px solid rgba(255,255,255,0.1);border-radius:20px;padding:0;width:100%;max-width:620px;max-height:90vh;overflow:hidden;display:flex;flex-direction:column;animation:fadeIn 0.25s ease}
+.modal-header{padding:1.25rem 1.5rem 1rem;border-bottom:1px solid rgba(255,255,255,0.07);flex-shrink:0}
+.modal-body{overflow-y:auto;flex:1;padding:1.25rem 1.5rem}
+.modal-footer{padding:1rem 1.5rem;border-top:1px solid rgba(255,255,255,0.07);display:flex;gap:0.5rem;flex-wrap:wrap;flex-shrink:0}
+.modal-close{float:right;background:none;border:none;color:#94a3b8;font-size:1.2rem;cursor:pointer;line-height:1}
+.modal-close:hover{color:#f0f4ff}
+.modal-tab-btn{padding:0.5rem 0.875rem;background:none;border:none;border-bottom:2px solid transparent;color:#94a3b8;font-family:'Exo 2',sans-serif;font-size:0.82rem;cursor:pointer;transition:all 0.2s;margin-bottom:-1px}
+.modal-tab-btn:hover{color:#f0f4ff}
+.modal-tab-btn.active{color:#60c8ff;border-bottom-color:#3b82f6}
+.location-map{background:rgba(6,182,212,0.03);border:1px solid rgba(6,182,212,0.15);border-radius:12px;overflow:hidden;position:relative}
+.privacy-card{background:linear-gradient(135deg,rgba(139,92,246,0.1),rgba(59,130,246,0.07));border:1px solid rgba(139,92,246,0.25);border-radius:14px;padding:1.1rem}
+.toggle-row{display:flex;justify-content:space-between;align-items:center;padding:0.6rem 0;border-bottom:1px solid rgba(255,255,255,0.05)}
+.toggle-row:last-of-type{border-bottom:none}
+.toggle-label{color:#94a3b8;font-size:0.78rem;margin-top:2px}
+.toggle{position:relative;width:42px;height:24px;background:#1e293b;border-radius:12px;cursor:pointer;border:1px solid rgba(255,255,255,0.1);transition:all 0.3s;flex-shrink:0}
+.toggle.on{background:rgba(16,185,129,0.5);border-color:#10b981}
+.toggle::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#475569;transition:all 0.3s}
+.toggle.on::after{background:#10b981;left:21px}
+.syllabus-week{border-left:2px solid rgba(59,130,246,0.3);padding-left:1rem;margin-bottom:0.875rem}
+.syllabus-week-num{font-size:0.68rem;color:#3b82f6;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:2px}
+.syllabus-topic{font-size:0.85rem;font-weight:500}
+.syllabus-detail{font-size:0.75rem;color:#475569;margin-top:2px}
+.prog-ring{position:relative;display:inline-flex;align-items:center;justify-content:center}
+.search-box{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#f0f4ff;padding:0.65rem 1rem 0.65rem 2.5rem;border-radius:24px;font-family:'Exo 2',sans-serif;font-size:0.85rem;outline:none;width:100%;transition:border-color 0.2s}
+.search-box:focus{border-color:#3b82f6}
+.search-box::placeholder{color:#475569}
+.search-wrap{position:relative}
+.search-icon{position:absolute;left:0.85rem;top:50%;transform:translateY(-50%);color:#475569;font-size:0.9rem;pointer-events:none}
+.filter-chip{padding:0.32rem 0.75rem;border-radius:20px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.03);color:#94a3b8;cursor:pointer;font-size:0.75rem;transition:all 0.2s;white-space:nowrap;font-family:'Exo 2',sans-serif}
+.filter-chip:hover{border-color:rgba(59,130,246,0.4);color:#60c8ff}
+.filter-chip.active{background:rgba(59,130,246,0.2);color:#60c8ff;border-color:#3b82f6}
+.my-course-item{display:flex;align-items:center;gap:0.875rem;padding:0.875rem;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:12px;margin-bottom:0.6rem;transition:all 0.2s}
+.my-course-item:hover{border-color:rgba(255,255,255,0.14);background:rgba(255,255,255,0.05)}
+.course-icon-circle{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.map-tooltip{position:fixed;background:rgba(10,10,15,0.97);border:1px solid rgba(255,255,255,0.15);border-radius:10px;padding:0.5rem 0.875rem;font-size:0.78rem;z-index:400;pointer-events:none;display:none;min-width:140px;box-shadow:0 8px 24px rgba(0,0,0,0.5)}
+.notif{position:fixed;bottom:1.5rem;right:1.5rem;background:rgba(13,17,23,0.98);border:1px solid rgba(16,185,129,0.4);border-radius:12px;padding:0.75rem 1.25rem;font-size:0.82rem;z-index:500;animation:slideUp 0.3s ease;max-width:320px;line-height:1.5}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.08);border-radius:2px}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">⬡ CampusIQ</a>
+  <div class="nav-tabs">
+    <button class="nav-tab active" id="tab-btn-0" onclick="showSection('courses-section',0)">📚 Courses</button>
+    <button class="nav-tab" id="tab-btn-1" onclick="showSection('my-courses-section',1)">🎯 My Courses</button>
+    <button class="nav-tab" id="tab-btn-2" onclick="showSection('location-section',2)">📍 Campus Locator</button>
+  </div>
+  <div class="nav-r">
+    <span class="nav-user" id="nav-user-name">Student</span>
+    <button class="back-btn" onclick="window.location.href='index.html'">← Back to App</button>
+  </div>
+</nav>
+
+<!-- COURSES -->
+<div class="section active" id="courses-section">
+  <div class="sh"><h2>Course Catalogue</h2><div class="sh-line"></div><span id="course-count" class="badge bb">0 courses</span></div>
+  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1.25rem;align-items:center">
+    <div class="search-wrap" style="flex:1;min-width:200px">
+      <span class="search-icon">🔍</span>
+      <input class="search-box" id="course-search" placeholder="Search courses, lecturers, codes…" oninput="renderCourses()">
+    </div>
+    <div style="display:flex;gap:0.4rem;flex-wrap:wrap">
+      <button class="filter-chip active" onclick="setFilter('all',this)">All</button>
+      <button class="filter-chip" onclick="setFilter('sci',this)">🔬 Sciences</button>
+      <button class="filter-chip" onclick="setFilter('eng',this)">⚙️ Engineering</button>
+      <button class="filter-chip" onclick="setFilter('biz',this)">💼 Business</button>
+      <button class="filter-chip" onclick="setFilter('arts',this)">🎨 Arts</button>
+      <button class="filter-chip" onclick="setFilter('enrolled',this)">✓ Enrolled</button>
+      <button class="filter-chip" onclick="setFilter('interested',this)">★ Interested</button>
+    </div>
+  </div>
+  <div class="g3" id="courses-grid"></div>
+</div>
+
+<!-- MY COURSES -->
+<div class="section" id="my-courses-section">
+  <div class="sh"><h2>My Course Dashboard</h2><div class="sh-line"></div></div>
+  <div class="g4" style="margin-bottom:1.5rem">
+    <div class="gc blue" style="text-align:center"><div style="font-family:'Orbitron',sans-serif;font-size:1.8rem;font-weight:700;color:#60c8ff" id="enrolled-count">0</div><div style="font-size:0.7rem;color:#94a3b8;margin-top:4px;text-transform:uppercase;letter-spacing:0.08em">Enrolled</div></div>
+    <div class="gc gold" style="text-align:center"><div style="font-family:'Orbitron',sans-serif;font-size:1.8rem;font-weight:700;color:#fcd34d" id="interested-count">0</div><div style="font-size:0.7rem;color:#94a3b8;margin-top:4px;text-transform:uppercase;letter-spacing:0.08em">Interested</div></div>
+    <div class="gc green" style="text-align:center"><div style="font-family:'Orbitron',sans-serif;font-size:1.8rem;font-weight:700;color:#34d399" id="credits-count">0</div><div style="font-size:0.7rem;color:#94a3b8;margin-top:4px;text-transform:uppercase;letter-spacing:0.08em">Credits</div></div>
+    <div class="gc purple" style="text-align:center"><div style="font-family:'Orbitron',sans-serif;font-size:1.8rem;font-weight:700;color:#c4b5fd" id="progress-pct">0%</div><div style="font-size:0.7rem;color:#94a3b8;margin-top:4px;text-transform:uppercase;letter-spacing:0.08em">Progress</div></div>
+  </div>
+  <div class="g2" style="margin-bottom:1.5rem">
+    <div class="gc">
+      <div class="sh"><h2>Semester Progress</h2><div class="sh-line"></div></div>
+      <div style="display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap">
+        <div class="prog-ring">
+          <svg width="120" height="120">
+            <circle cx="60" cy="60" r="50" fill="none" stroke="#1e293b" stroke-width="8"/>
+            <circle cx="60" cy="60" r="50" fill="none" stroke="url(#pg1)" stroke-width="8" stroke-dasharray="314" stroke-dashoffset="314" id="prog-ring-circle" stroke-linecap="round" transform="rotate(-90 60 60)"/>
+            <defs><linearGradient id="pg1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#10b981"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs>
+          </svg>
+          <div style="position:absolute;text-align:center">
+            <div style="font-family:'Orbitron',sans-serif;font-size:1.2rem;font-weight:700;color:#34d399" id="ring-pct">0%</div>
+            <div style="font-size:0.6rem;color:#94a3b8;text-transform:uppercase;letter-spacing:0.1em">complete</div>
+          </div>
+        </div>
+        <div style="flex:1;min-width:150px">
+          <div style="font-size:0.85rem;color:#94a3b8;margin-bottom:0.75rem">Track your semester progress across all enrolled courses.</div>
+          <div style="font-size:0.8rem;color:#60c8ff;margin-bottom:0.4rem">📅 Sem 2 ends: Aug 2026</div>
+          <div style="font-size:0.8rem;color:#fcd34d">⚡ Week 10 of 15</div>
+        </div>
+      </div>
+    </div>
+    <div class="gc">
+      <div class="sh"><h2>Upcoming Deadlines</h2><div class="sh-line"></div></div>
+      <div id="deadlines-list"><div style="text-align:center;color:#334155;padding:1rem;font-size:0.8rem">Enrol in courses to see deadlines here</div></div>
+    </div>
+  </div>
+  <div class="sh"><h2>Enrolled Courses</h2><div class="sh-line"></div></div>
+  <div id="enrolled-list"><div style="text-align:center;color:#334155;padding:2rem;font-size:0.85rem">You haven't enrolled in any courses yet.<br><button class="btn btn-p" style="margin-top:0.75rem;font-size:0.8rem" onclick="showSection('courses-section',0)">Browse Course Catalogue →</button></div></div>
+  <div class="sh" style="margin-top:1.5rem"><h2>Courses I'm Interested In</h2><div class="sh-line"></div></div>
+  <div id="interested-list"><div style="text-align:center;color:#334155;padding:1.5rem;font-size:0.85rem">No courses saved yet. Browse the catalogue and click ★ on any course.</div></div>
+</div>
+
+<!-- CAMPUS LOCATOR -->
+<div class="section" id="location-section">
+  <div class="sh"><h2>Campus Student Locator</h2><div class="sh-line"></div><span class="badge bc" id="sharing-badge">Sharing Off</span></div>
+  <div class="gc gold" style="margin-bottom:1.25rem;padding:0.875rem">
+    <div style="display:flex;align-items:flex-start;gap:0.75rem">
+      <span style="font-size:1.25rem;flex-shrink:0">🔒</span>
+      <div>
+        <div style="font-size:0.85rem;font-weight:600;margin-bottom:3px">Your Privacy is Protected</div>
+        <div style="font-size:0.78rem;color:#94a3b8;line-height:1.6">Location sharing is <strong style="color:#fcd34d">completely opt-in</strong>. Your location is only visible to other KsTU students who have also opted in. You can stop sharing at any time. No location data is stored — it's only live while you're active.</div>
+      </div>
+    </div>
+  </div>
+  <div class="g2" style="margin-bottom:1.25rem">
+    <div class="privacy-card">
+      <div style="font-family:'Orbitron',sans-serif;font-size:0.88rem;font-weight:600;margin-bottom:1rem">🛡 My Privacy Controls</div>
+      <div class="toggle-row">
+        <div><div style="font-size:0.83rem;font-weight:500">Share My Location</div><div class="toggle-label">Show me on the campus map</div></div>
+        <div class="toggle" id="toggle-share" onclick="togglePrivacy('share')"></div>
+      </div>
+      <div class="toggle-row">
+        <div><div style="font-size:0.83rem;font-weight:500">Show My Name</div><div class="toggle-label">Others see your name on the map</div></div>
+        <div class="toggle" id="toggle-name" onclick="togglePrivacy('name')"></div>
+      </div>
+      <div class="toggle-row">
+        <div><div style="font-size:0.83rem;font-weight:500">Show Exact Location</div><div class="toggle-label">Off = show building only</div></div>
+        <div class="toggle" id="toggle-exact" onclick="togglePrivacy('exact')"></div>
+      </div>
+      <div class="toggle-row">
+        <div><div style="font-size:0.83rem;font-weight:500">Discoverable by Friends Only</div><div class="toggle-label">Only people you've connected with</div></div>
+        <div class="toggle on" id="toggle-friends" onclick="togglePrivacy('friends')"></div>
+      </div>
+      <div style="margin-top:1rem;padding:0.75rem;background:rgba(0,0,0,0.2);border-radius:10px;font-size:0.75rem;color:#475569;line-height:1.7" id="sharing-status-text">
+        📍 Location sharing is <strong style="color:#fca5a5">OFF</strong>. You are invisible on the campus map.
+      </div>
+      <div style="margin-top:0.875rem;display:flex;gap:0.5rem;flex-wrap:wrap">
+        <button class="btn btn-g" style="flex:1" id="share-main-btn" onclick="activateSharing()">Enable Location Sharing</button>
+        <button class="btn btn-r" style="padding:0.5rem 0.75rem" onclick="stopSharing()">✕ Stop</button>
+      </div>
+    </div>
+    <div>
+      <div class="gc blue" style="margin-bottom:0.875rem">
+        <div class="sh"><h2>Live on Campus</h2><div class="sh-line"></div><span class="badge bg" id="live-count">6 students</span></div>
+        <div style="font-size:0.8rem;color:#94a3b8;margin-bottom:0.75rem">Students currently sharing their location</div>
+        <div id="online-students-list"></div>
+      </div>
+      <div class="gc">
+        <div class="sh"><h2>Busy Areas</h2><div class="sh-line"></div></div>
+        <div id="busy-areas"></div>
+      </div>
+    </div>
+  </div>
+  <div class="sh"><h2>Live Campus Map</h2><div class="sh-line"></div><span class="badge bg" id="map-live-badge">6 students visible</span></div>
+  <div class="location-map" id="campus-map" style="height:400px">
+    <svg id="map-svg" viewBox="0 0 560 340" style="width:100%;height:100%" onmousemove="mapMouseMove(event)" onclick="hideTooltip()">
+      <defs>
+        <pattern id="mgrid" width="28" height="28" patternUnits="userSpaceOnUse">
+          <path d="M 28 0 L 0 0 0 28" fill="none" stroke="rgba(6,182,212,0.07)" stroke-width="0.5"/>
+        </pattern>
+      </defs>
+      <rect width="560" height="340" fill="url(#mgrid)"/>
+      <path d="M0,170 H560" stroke="rgba(255,255,255,0.06)" stroke-width="14"/>
+      <path d="M280,0 V340" stroke="rgba(255,255,255,0.06)" stroke-width="14"/>
+      <path d="M0,85 H200" stroke="rgba(255,255,255,0.04)" stroke-width="8"/>
+      <path d="M0,255 H200" stroke="rgba(255,255,255,0.04)" stroke-width="8"/>
+      <!-- Buildings -->
+      <rect x="50" y="45" width="100" height="70" rx="5" fill="rgba(59,130,246,0.15)" stroke="#3b82f6" stroke-width="1.2"/>
+      <text x="100" y="82" text-anchor="middle" fill="#60c8ff" font-size="9" font-family="Exo 2" font-weight="600">Main Block</text>
+      <text x="100" y="96" text-anchor="middle" fill="#475569" font-size="7" font-family="Exo 2">Admin · Registry</text>
+      <rect x="185" y="38" width="115" height="78" rx="5" fill="rgba(139,92,246,0.15)" stroke="#8b5cf6" stroke-width="1.2"/>
+      <text x="242" y="80" text-anchor="middle" fill="#c4b5fd" font-size="9" font-family="Exo 2" font-weight="600">Engineering</text>
+      <text x="242" y="94" text-anchor="middle" fill="#475569" font-size="7" font-family="Exo 2">Faculty Block A</text>
+      <rect x="345" y="48" width="90" height="65" rx="5" fill="rgba(245,158,11,0.15)" stroke="#f59e0b" stroke-width="1.2"/>
+      <text x="390" y="84" text-anchor="middle" fill="#fcd34d" font-size="9" font-family="Exo 2" font-weight="600">Library</text>
+      <text x="390" y="97" text-anchor="middle" fill="#475569" font-size="7" font-family="Exo 2">KsTU Library</text>
+      <rect x="50" y="200" width="110" height="70" rx="5" fill="rgba(16,185,129,0.15)" stroke="#10b981" stroke-width="1.2"/>
+      <text x="105" y="237" text-anchor="middle" fill="#34d399" font-size="9" font-family="Exo 2" font-weight="600">Business School</text>
+      <text x="105" y="251" text-anchor="middle" fill="#475569" font-size="7" font-family="Exo 2">Faculty Block B</text>
+      <rect x="193" y="205" width="116" height="70" rx="5" fill="rgba(6,182,212,0.15)" stroke="#06b6d4" stroke-width="1.2"/>
+      <text x="251" y="240" text-anchor="middle" fill="#22d3ee" font-size="9" font-family="Exo 2" font-weight="600">Applied Sciences</text>
+      <text x="251" y="254" text-anchor="middle" fill="#475569" font-size="7" font-family="Exo 2">Computer Dept</text>
+      <rect x="348" y="208" width="88" height="58" rx="5" fill="rgba(239,68,68,0.15)" stroke="#ef4444" stroke-width="1.2"/>
+      <text x="392" y="240" text-anchor="middle" fill="#fca5a5" font-size="9" font-family="Exo 2" font-weight="600">Cafeteria</text>
+      <ellipse cx="490" cy="130" rx="52" ry="38" fill="rgba(16,185,129,0.07)" stroke="#10b981" stroke-width="1" stroke-dasharray="4,3"/>
+      <text x="490" y="134" text-anchor="middle" fill="#34d399" font-size="9" font-family="Exo 2" font-weight="600">Sports Field</text>
+      <rect x="452" y="232" width="85" height="60" rx="5" fill="rgba(236,72,153,0.15)" stroke="#ec4899" stroke-width="1.2"/>
+      <text x="494" y="263" text-anchor="middle" fill="#f9a8d4" font-size="9" font-family="Exo 2" font-weight="600">Hostel Block</text>
+      <text x="494" y="277" text-anchor="middle" fill="#475569" font-size="7" font-family="Exo 2">Volta · Pra · Komfo</text>
+      <!-- My marker -->
+      <g id="my-marker" style="display:none">
+        <circle r="16" fill="rgba(59,130,246,0.15)">
+          <animate attributeName="r" values="8;22;8" dur="2s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.8;0;0.8" dur="2s" repeatCount="indefinite"/>
+        </circle>
+        <circle r="8" fill="#3b82f6" stroke="#fff" stroke-width="2"/>
+        <text text-anchor="middle" fill="#60c8ff" font-size="8" font-family="Exo 2" dy="20" font-weight="600">You</text>
+      </g>
+      <!-- Students layer -->
+      <g id="students-layer"></g>
+    </svg>
+    <!-- Map legend -->
+    <div style="position:absolute;bottom:8px;left:8px;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none">
+      <div style="background:rgba(10,10,15,0.9);border:1px solid rgba(255,255,255,0.1);border-radius:6px;padding:3px 8px;font-size:0.65rem;color:#94a3b8;display:flex;align-items:center;gap:4px"><span style="width:8px;height:8px;border-radius:50%;background:#3b82f6;display:inline-block"></span> You</div>
+      <div style="background:rgba(10,10,15,0.9);border:1px solid rgba(255,255,255,0.1);border-radius:6px;padding:3px 8px;font-size:0.65rem;color:#94a3b8;display:flex;align-items:center;gap:4px"><span style="width:8px;height:8px;border-radius:50%;background:#10b981;display:inline-block"></span> Students</div>
+      <div style="background:rgba(10,10,15,0.9);border:1px solid rgba(255,255,255,0.1);border-radius:6px;padding:3px 8px;font-size:0.65rem;color:#94a3b8;display:flex;align-items:center;gap:4px"><span style="width:8px;height:8px;border-radius:50%;background:#f59e0b;display:inline-block"></span> Lecturers</div>
+    </div>
+  </div>
+</div>
+
+<!-- COURSE DETAIL MODAL -->
+<div class="modal-bg" id="course-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div id="modal-course-badge" style="margin-bottom:0.5rem"></div>
+      <div style="font-family:'Orbitron',sans-serif;font-size:1.05rem;font-weight:700;line-height:1.3" id="modal-course-name"></div>
+      <div style="font-size:0.8rem;color:#94a3b8;margin-top:4px" id="modal-course-meta"></div>
+      <div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-top:0.75rem" id="modal-course-tags"></div>
+    </div>
+    <div class="modal-body">
+      <div style="display:flex;gap:0;margin-bottom:1.25rem;border-bottom:1px solid rgba(255,255,255,0.07)">
+        <button class="modal-tab-btn active" id="mtab-overview" onclick="switchTab('overview')">Overview</button>
+        <button class="modal-tab-btn" id="mtab-syllabus" onclick="switchTab('syllabus')">Syllabus</button>
+        <button class="modal-tab-btn" id="mtab-prereqs" onclick="switchTab('prereqs')">Prerequisites</button>
+        <button class="modal-tab-btn" id="mtab-resources" onclick="switchTab('resources')">Resources</button>
+      </div>
+      <!-- OVERVIEW -->
+      <div id="tab-overview">
+        <div class="gc blue" style="margin-bottom:1rem;padding:0.875rem">
+          <div style="font-size:0.72rem;color:#93c5fd;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.35rem">Course Description</div>
+          <div style="font-size:0.85rem;line-height:1.7" id="modal-description"></div>
+        </div>
+        <div class="g2" style="gap:0.75rem;margin-bottom:1rem">
+          <div class="gc" style="padding:0.75rem"><div style="font-size:0.68rem;color:#94a3b8;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.35rem">Lecturer</div><div style="font-size:0.85rem;font-weight:500" id="modal-lecturer"></div></div>
+          <div class="gc" style="padding:0.75rem"><div style="font-size:0.68rem;color:#94a3b8;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.35rem">Credit Hours</div><div style="font-size:0.85rem;font-weight:500" id="modal-credits"></div></div>
+          <div class="gc" style="padding:0.75rem"><div style="font-size:0.68rem;color:#94a3b8;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.35rem">Assessment</div><div style="font-size:0.85rem;font-weight:500" id="modal-assessment"></div></div>
+          <div class="gc" style="padding:0.75rem"><div style="font-size:0.68rem;color:#94a3b8;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.35rem">Schedule</div><div style="font-size:0.85rem;font-weight:500" id="modal-schedule"></div></div>
+        </div>
+        <div style="margin-bottom:1rem">
+          <div style="font-size:0.72rem;color:#94a3b8;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.5rem">Learning Outcomes</div>
+          <div id="modal-outcomes"></div>
+        </div>
+        <div id="modal-enroll-status"></div>
+      </div>
+      <!-- SYLLABUS -->
+      <div id="tab-syllabus" style="display:none">
+        <div style="font-size:0.8rem;color:#94a3b8;margin-bottom:1rem">Weekly breakdown of topics covered in this course.</div>
+        <div id="modal-syllabus"></div>
+      </div>
+      <!-- PREREQS -->
+      <div id="tab-prereqs" style="display:none">
+        <div style="font-size:0.8rem;color:#94a3b8;margin-bottom:1rem">Complete these courses before enrolling in this one.</div>
+        <div id="modal-prereqs"></div>
+      </div>
+      <!-- RESOURCES -->
+      <div id="tab-resources" style="display:none">
+        <div style="font-size:0.8rem;color:#94a3b8;margin-bottom:1rem">Download course materials and documents.</div>
+        <div id="modal-resources"></div>
+      </div>
+    </div>
+    <div class="modal-footer" id="modal-footer-btns"></div>
+  </div>
+</div>
+
+<!-- Map tooltip (fixed position, outside SVG) -->
+<div id="map-tooltip" class="map-tooltip"></div>
+
+<!-- Notification -->
+<div id="notif-popup" style="display:none" class="notif"></div>
+
+<script>
+// ===== STORAGE HELPERS =====
+function getUsers(){try{return JSON.parse(localStorage.getItem('campusiq_users')||'[]')}catch{return[]}}
+function getEnrollments(){try{return JSON.parse(localStorage.getItem('campusiq_enrollments')||'{}')}catch{return{}}}
+function saveEnrollments(e){localStorage.setItem('campusiq_enrollments',JSON.stringify(e))}
+function getPrivacy(){try{return JSON.parse(localStorage.getItem('campusiq_privacy')||'{"share":false,"name":true,"exact":false,"friends":true}')}catch{return{share:false,name:true,exact:false,friends:true}}}
+function savePrivacy(p){localStorage.setItem('campusiq_privacy',JSON.stringify(p))}
+
+// ===== CURRENT USER =====
+const urlParams=new URLSearchParams(location.search);
+const urlUser=urlParams.get('u');
+const urlTab=urlParams.get('tab');
+let currentUser=null;
+if(urlUser) currentUser=getUsers().find(u=>u.email===urlUser)||null;
+if(!currentUser){const le=localStorage.getItem('campusiq_last_user');if(le)currentUser=getUsers().find(u=>u.email===le)||null;}
+const myKey=currentUser?currentUser.email:'guest';
+document.getElementById('nav-user-name').textContent=currentUser?currentUser.name.split(' ')[0]:'Guest';
+
+// ===== SECTION NAV =====
+function showSection(id,idx){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach((t,i)=>t.classList.toggle('active',i===idx));
+  if(id==='courses-section') renderCourses();
+  if(id==='my-courses-section') renderMyCourses();
+  if(id==='location-section'){renderMap();loadPrivacyControls();}
+}
+
+// Auto-navigate from URL param
+if(urlTab==='location') setTimeout(()=>showSection('location-section',2),100);
+
+// ===== COURSE DATA =====
+const COURSES=[
+  {id:'CPT101',code:'CPT 101',name:'Introduction to Computing',faculty:'sci',dept:'Applied Sciences',level:100,credits:3,lecturer:'Mr. Asante C.',schedule:'Tue/Thu 8:00–10:00, Lab A-101',assessment:'CA 40% · Exam 60%',description:'Foundational course covering computer hardware, software, operating systems, the internet, and introductory programming concepts. Designed for all students entering technology-related programmes at KsTU.',outcomes:['Understand how computers work at a hardware and software level','Navigate operating systems and productivity software confidently','Write simple programs in Python or Scratch','Use the internet and digital tools safely and effectively'],prereqs:[],syllabus:[{week:'Week 1–2',topic:'Introduction to Computers',detail:'Hardware components, input/output devices, storage'},{week:'Week 3–4',topic:'Operating Systems',detail:'Windows/Linux basics, file management, system settings'},{week:'Week 5–6',topic:'Internet & Networking',detail:'How the internet works, browsers, email, cybersecurity basics'},{week:'Week 7–8',topic:'Word Processing & Spreadsheets',detail:'Microsoft Word, Excel, Google Docs/Sheets'},{week:'Week 9–10',topic:'Introduction to Programming',detail:'Python basics: variables, loops, conditions'},{week:'Week 11–12',topic:'Databases Basics',detail:'What is a database, using simple SQL queries'},{week:'Week 13–15',topic:'Project & Revision',detail:'Group project, past question review, exam prep'}],tags:['Introductory','Programming','Foundations'],resources:['CPT101_Course_Outline.pdf','CPT101_Lab_Manual.pdf','CPT101_Past_Questions_2022-2024.pdf']},
+  {id:'CPT201',code:'CPT 201',name:'Object-Oriented Programming (Java)',faculty:'sci',dept:'Applied Sciences',level:200,credits:3,lecturer:'Dr. Boateng A.',schedule:'Mon/Wed 10:00–12:00, Lab A-203',assessment:'CA 40% · Exam 60%',description:'An intermediate programming course using Java to teach object-oriented design principles including encapsulation, inheritance, polymorphism, and abstraction. Students build real-world applications.',outcomes:['Design and implement object-oriented solutions in Java','Understand classes, objects, inheritance and polymorphism','Handle exceptions and file I/O in Java','Build GUI applications using JavaFX basics'],prereqs:['CPT101'],syllabus:[{week:'Week 1–2',topic:'Java Fundamentals Review',detail:'Data types, control flow, methods, arrays'},{week:'Week 3–5',topic:'Classes and Objects',detail:'Encapsulation, constructors, access modifiers'},{week:'Week 6–8',topic:'Inheritance & Polymorphism',detail:'Extending classes, method overriding, abstract classes'},{week:'Week 9–10',topic:'Interfaces & Collections',detail:'Java interfaces, ArrayList, HashMap'},{week:'Week 11–12',topic:'Exception Handling & File I/O',detail:'Try-catch, reading/writing files in Java'},{week:'Week 13–15',topic:'GUI Basics & Project',detail:'JavaFX introduction, group project development'}],tags:['Java','OOP','Intermediate'],resources:['CPT201_Syllabus.pdf','CPT201_Lab_Exercises.pdf','Java_OOP_Reference_Guide.pdf','CPT201_Past_Questions_2022-2024.pdf']},
+  {id:'CPT301',code:'CPT 301',name:'Data Structures & Algorithms',faculty:'sci',dept:'Applied Sciences',level:300,credits:3,lecturer:'Dr. Mensah K.',schedule:'Mon 7:30–9:30, Wed 10:00–12:00, Lab A-201',assessment:'CA 40% · Exam 60%',description:'Core course covering fundamental data structures (arrays, linked lists, trees, graphs, hash tables) and algorithm design techniques including sorting, searching, dynamic programming, and complexity analysis.',outcomes:['Implement and use common data structures','Analyse algorithm time and space complexity using Big O notation','Apply sorting and searching algorithms effectively','Solve problems using dynamic programming and greedy techniques'],prereqs:['CPT201','MAT101'],syllabus:[{week:'Week 1–2',topic:'Complexity Analysis',detail:'Big O, Omega, Theta notation, best/worst/average case'},{week:'Week 3–4',topic:'Arrays & Linked Lists',detail:'Static/dynamic arrays, singly/doubly linked lists, circular lists'},{week:'Week 5–6',topic:'Stacks & Queues',detail:'Implementation, applications, priority queues'},{week:'Week 7–8',topic:'Trees',detail:'Binary trees, BSTs, AVL trees, traversals'},{week:'Week 9',topic:'Heaps & Hashing',detail:'Min/max heaps, hash tables, collision resolution'},{week:'Week 10–11',topic:'Graphs',detail:'BFS, DFS, shortest paths (Dijkstra), spanning trees'},{week:'Week 12–13',topic:'Sorting Algorithms',detail:'QuickSort, MergeSort, HeapSort, RadixSort'},{week:'Week 14–15',topic:'Dynamic Programming',detail:'Memoisation, tabulation, classic DP problems'}],tags:['Algorithms','Core','Data Structures'],resources:['CPT301_Course_Outline.pdf','CPT301_Lecture_Notes_All.pdf','Algorithm_Cheatsheet.pdf','CPT301_Past_Questions_2021-2024.pdf','CPT301_Lab_Problems.pdf']},
+  {id:'CPT305',code:'CPT 305',name:'Artificial Intelligence & Machine Learning',faculty:'sci',dept:'Applied Sciences',level:300,credits:3,lecturer:'Dr. Boateng A.',schedule:'Mon 14:00–16:00, Thu 9:00–11:00, Lab A-205',assessment:'CA 40% · Project 20% · Exam 40%',description:'Comprehensive introduction to AI and ML covering supervised/unsupervised learning, neural networks, natural language processing, and real-world applications. Python with scikit-learn and TensorFlow used throughout.',outcomes:['Understand and implement supervised and unsupervised ML algorithms','Build, train and evaluate neural networks','Apply NLP techniques to text data','Develop end-to-end ML projects in Python'],prereqs:['CPT201','MAT201','DSC201'],syllabus:[{week:'Week 1–2',topic:'Introduction to AI & Python for ML',detail:'AI history, Python, NumPy, Pandas, Matplotlib'},{week:'Week 3–4',topic:'Supervised Learning',detail:'Linear regression, logistic regression, model evaluation'},{week:'Week 5–6',topic:'Classification Algorithms',detail:'Decision trees, random forests, SVM, KNN'},{week:'Week 7–8',topic:'Unsupervised Learning',detail:'K-means clustering, PCA, dimensionality reduction'},{week:'Week 9–10',topic:'Neural Networks',detail:'Perceptrons, backpropagation, activation functions'},{week:'Week 11–12',topic:'Deep Learning Basics',detail:'CNN for images, intro to TensorFlow/Keras'},{week:'Week 13',topic:'NLP Introduction',detail:'Text preprocessing, sentiment analysis, transformers overview'},{week:'Week 14–15',topic:'Project Presentations',detail:'End-to-end ML project: data → model → deployment'}],tags:['AI','Machine Learning','Python','Advanced'],resources:['CPT305_Syllabus.pdf','ML_Algorithms_Reference.pdf','Python_ML_Starter_Kit.pdf','CPT305_Dataset_Pack.zip','CPT305_Past_Exams_2022-2024.pdf']},
+  {id:'DSC201',code:'DSC 201',name:'Statistics for Data Science',faculty:'sci',dept:'Applied Sciences',level:200,credits:3,lecturer:'Dr. Osei-Bonsu',schedule:'Tue/Thu 10:00–12:00, Room B-102',assessment:'CA 40% · Exam 60%',description:'Statistical foundations essential for data science: descriptive statistics, probability theory, hypothesis testing, regression analysis, and statistical computing using R and Python.',outcomes:['Apply descriptive and inferential statistics to real datasets','Conduct hypothesis tests and interpret results','Build and evaluate regression models','Use R and Python for statistical analysis'],prereqs:['MAT101'],syllabus:[{week:'Week 1–3',topic:'Descriptive Statistics',detail:'Mean, median, mode, variance, standard deviation, visualisation'},{week:'Week 4–6',topic:'Probability Theory',detail:'Probability rules, distributions, Bayes theorem'},{week:'Week 7–9',topic:'Inferential Statistics',detail:'Sampling, confidence intervals, hypothesis testing'},{week:'Week 10–12',topic:'Regression Analysis',detail:'Simple & multiple linear regression, logistic regression'},{week:'Week 13–15',topic:'Statistical Computing',detail:'R and Python for statistics, real dataset projects'}],tags:['Statistics','Data Science','R','Python'],resources:['DSC201_Course_Guide.pdf','R_Statistical_Computing_Intro.pdf','Statistics_Formula_Sheet.pdf','DSC201_Past_Questions.pdf']},
+  {id:'MAT201',code:'MAT 201',name:'Calculus II',faculty:'sci',dept:'Applied Sciences',level:200,credits:3,lecturer:'Mr. Asante C.',schedule:'Mon/Wed/Fri 9:00–10:00, Room B-104',assessment:'CA 40% · Exam 60%',description:'Continuation of Calculus I covering integration techniques, applications of integrals, sequences and series, multivariable calculus, and differential equations with engineering applications.',outcomes:['Master integration techniques including substitution and integration by parts','Apply integrals to find areas, volumes and centroids','Understand sequences, series and convergence tests','Solve first-order differential equations'],prereqs:['MAT101'],syllabus:[{week:'Week 1–3',topic:'Integration Techniques',detail:'Substitution, integration by parts, partial fractions, trig substitution'},{week:'Week 4–5',topic:'Applications of Integration',detail:'Areas, volumes of revolution, arc length, surface area'},{week:'Week 6–7',topic:'Improper Integrals',detail:'Infinite limits, discontinuous integrands, comparison tests'},{week:'Week 8–9',topic:'Sequences & Series',detail:'Convergence tests, power series, Taylor & Maclaurin series'},{week:'Week 10–12',topic:'Multivariable Calculus',detail:'Partial derivatives, multiple integrals, gradient vectors'},{week:'Week 13–15',topic:'Differential Equations',detail:'First-order ODEs, separable equations, applications'}],tags:['Mathematics','Core','Calculus'],resources:['MAT201_Formula_Sheet.pdf','MAT201_Lecture_Notes.pdf','Calculus_Practice_Problems.pdf','MAT201_Past_Questions_2020-2024.pdf']},
+  {id:'EEE301',code:'EEE 301',name:'Power Systems Engineering',faculty:'eng',dept:'Engineering',level:300,credits:3,lecturer:'Dr. Asante B.',schedule:'Mon/Wed 9:00–11:00, Lab E-201',assessment:'CA 40% · Exam 60%',description:'Analysis of electrical power systems including generation, transmission, distribution and consumption. Topics include power flow, fault analysis, system stability and protection schemes.',outcomes:['Analyse power flow in electrical networks','Perform fault calculations and protection coordination','Understand power system stability concepts','Apply load flow methods to real power systems'],prereqs:['EEE201'],syllabus:[{week:'Week 1–3',topic:'Power System Overview',detail:'Generation, transmission, distribution basics, per-unit system'},{week:'Week 4–6',topic:'Load Flow Analysis',detail:'Gauss-Seidel, Newton-Raphson methods'},{week:'Week 7–9',topic:'Fault Analysis',detail:'Symmetrical & unsymmetrical faults, sequence networks'},{week:'Week 10–12',topic:'System Stability',detail:'Transient and steady-state stability, equal area criterion'},{week:'Week 13–15',topic:'Protection Systems',detail:'Relays, circuit breakers, protection coordination'}],tags:['Electrical','Power','Engineering'],resources:['EEE301_Course_Outline.pdf','Power_Systems_Formulas.pdf','EEE301_Past_Questions.pdf']},
+  {id:'MCH201',code:'MCH 201',name:'Robotics & Automation',faculty:'eng',dept:'Engineering',level:200,credits:3,lecturer:'Dr. Adjei-Boateng',schedule:'Tue/Thu 14:00–16:00, Lab E-301',assessment:'CA 30% · Lab 30% · Exam 40%',description:'Introduction to robotics covering kinematics, actuators, sensors, control systems, and programming robot systems. Practical lab sessions with physical robots and simulation environments.',outcomes:['Understand robot kinematics and dynamics','Program robots for task execution','Interface sensors and actuators','Design simple automation systems'],prereqs:['EEE201','MCH101'],syllabus:[{week:'Week 1–3',topic:'Robot Fundamentals',detail:'Robot types, applications, coordinate frames, transformations'},{week:'Week 4–6',topic:'Kinematics',detail:'Forward/inverse kinematics, Denavit-Hartenberg notation'},{week:'Week 7–9',topic:'Actuators & Sensors',detail:'DC motors, servo motors, encoders, vision systems'},{week:'Week 10–12',topic:'Robot Control',detail:'PID control, trajectory planning, motion control'},{week:'Week 13–15',topic:'Programming & Project',detail:'ROS basics, programming project, lab assessments'}],tags:['Robotics','Automation','Mechatronics'],resources:['MCH201_Lab_Manual.pdf','Robotics_Kinematics_Notes.pdf','MCH201_Past_Exams.pdf']},
+  {id:'FIN201',code:'FIN 201',name:'Commercial Banking & Finance',faculty:'biz',dept:'Business School',level:200,credits:3,lecturer:'Dr. Sarfo E.',schedule:'Mon/Wed 10:00–12:00, Room B-204',assessment:'CA 40% · Exam 60%',description:'Study of commercial banking operations, financial intermediation, credit analysis, bank regulation in Ghana, and the role of the Bank of Ghana in monetary policy.',outcomes:['Understand commercial banking operations and products','Analyse financial statements for credit decisions','Apply Ghanaian banking regulations and compliance frameworks','Evaluate monetary policy impacts on banking'],prereqs:['ACC101'],syllabus:[{week:'Week 1–3',topic:'Banking System Overview',detail:'Types of banks in Ghana, Bank of Ghana, regulatory framework'},{week:'Week 4–6',topic:'Bank Products & Services',detail:'Deposits, loans, trade finance, mobile money'},{week:'Week 7–9',topic:'Credit Analysis',detail:'Creditworthiness assessment, loan structuring, NPLs'},{week:'Week 10–12',topic:'Bank Regulation',detail:'Capital adequacy, CAMELS framework, AML/KYC'},{week:'Week 13–15',topic:'Monetary Policy & Project',detail:'Inflation, interest rates, group banking project'}],tags:['Banking','Finance','Business','Ghana'],resources:['FIN201_Course_Guide.pdf','Ghana_Banking_Act_2016.pdf','FIN201_Past_Questions.pdf','Bank_of_Ghana_Reference.pdf']},
+  {id:'MKT301',code:'MKT 301',name:'Digital Marketing',faculty:'biz',dept:'Business School',level:300,credits:3,lecturer:'Dr. Amankwah P.',schedule:'Tue/Thu 12:00–14:00, Room B-301',assessment:'CA 40% · Campaign Project 20% · Exam 40%',description:'Modern digital marketing strategies covering SEO, social media marketing, content marketing, email campaigns, analytics and e-commerce in the Ghanaian and global context.',outcomes:['Develop digital marketing strategies for businesses','Execute SEO, social media and content campaigns','Analyse digital marketing data using Google Analytics','Build and manage e-commerce marketing funnels'],prereqs:['MKT101','MKT201'],syllabus:[{week:'Week 1–2',topic:'Digital Marketing Landscape',detail:'Online vs traditional, Ghana digital economy, trends'},{week:'Week 3–4',topic:'SEO & Content Marketing',detail:'Keyword research, on-page SEO, content strategy'},{week:'Week 5–7',topic:'Social Media Marketing',detail:'Facebook, Instagram, TikTok, LinkedIn for business'},{week:'Week 8–9',topic:'Email & Mobile Marketing',detail:'Campaigns, automation, SMS marketing in Ghana'},{week:'Week 10–11',topic:'Digital Analytics',detail:'Google Analytics, Facebook Insights, data-driven decisions'},{week:'Week 12–13',topic:'E-Commerce & Ads',detail:'Google Ads, paid social, conversion optimisation'},{week:'Week 14–15',topic:'Campaign Project',detail:'Live digital campaign: plan, execute, report results'}],tags:['Marketing','Digital','Business','Social Media'],resources:['MKT301_Course_Outline.pdf','Digital_Marketing_Toolkit.pdf','Google_Analytics_Guide.pdf','MKT301_Past_Exams.pdf']},
+  {id:'FDT201',code:'FDT 201',name:'Garment Construction & Pattern Making',faculty:'arts',dept:'Creative Arts & Technology',level:200,credits:3,lecturer:'Mrs. Amponsah G.',schedule:'Mon/Wed/Fri 10:00–12:00, Studio CA-101',assessment:'CA 30% · Portfolio 40% · Exam 30%',description:'Practical course in garment construction techniques, pattern making from scratch, fabric selection, sewing machine proficiency, and traditional Ghanaian textile integration.',outcomes:['Draft patterns for various garment types','Construct garments using professional techniques','Select appropriate fabrics for different designs','Integrate Kente and other Ghanaian textiles into modern designs'],prereqs:['FDT101'],syllabus:[{week:'Week 1–3',topic:'Pattern Drafting Fundamentals',detail:'Body measurements, basic block patterns, dart manipulation'},{week:'Week 4–6',topic:'Fabric Science',detail:'Fabric types, properties, selection for Ghanaian climate'},{week:'Week 7–9',topic:'Construction Techniques',detail:'Seams, hems, zips, buttons, linings, finishing'},{week:'Week 10–12',topic:'Traditional Textiles',detail:'Kente weaving principles, Kente integration in modern fashion'},{week:'Week 13–15',topic:'Portfolio Project',detail:'Design and construct 2 complete garments for assessment'}],tags:['Fashion','Creative','Design','Practical'],resources:['FDT201_Pattern_Templates.pdf','Fabric_Guide_Ghana.pdf','FDT201_Garment_Construction_Manual.pdf']},
+  {id:'MLT301',code:'MLT 301',name:'Haematology & Blood Banking',faculty:'sci',dept:'Health Sciences',level:300,credits:3,lecturer:'Dr. Antwi M.',schedule:'Tue/Thu 8:00–10:00, Lab H-201',assessment:'CA 40% · Practical 30% · Exam 30%',description:'Study of blood cell formation, function and disorders. Topics include haematological investigations, blood typing, blood banking procedures, and management of anaemias and coagulation disorders.',outcomes:['Perform and interpret full blood count and differential','Carry out blood typing and compatibility testing','Identify haematological disorders from laboratory findings','Apply blood banking protocols and quality control'],prereqs:['MLT201','BIO201'],syllabus:[{week:'Week 1–3',topic:'Haematopoiesis',detail:'Blood cell formation, bone marrow, development stages'},{week:'Week 4–6',topic:'Red Cell Disorders',detail:'Anaemias: iron deficiency, sickle cell, thalassaemia'},{week:'Week 7–9',topic:'White Cell Disorders',detail:'Leukaemias, lymphomas, differential diagnosis'},{week:'Week 10–11',topic:'Coagulation',detail:'Clotting factors, coagulation cascade, PT/APTT'},{week:'Week 12–14',topic:'Blood Banking',detail:'ABO/Rh typing, crossmatching, transfusion reactions'},{week:'Week 15',topic:'Quality Control',detail:'Lab QC, accreditation, reporting standards'}],tags:['Medical','Lab','Health Sciences','Practical'],resources:['MLT301_Lab_Procedures.pdf','Haematology_Reference_Values_Ghana.pdf','Blood_Banking_Manual.pdf','MLT301_Past_Exams.pdf']},
+];
+
+// ===== STATE =====
+let currentFilter='all';
+let currentCourse=null;
+let activeTab='overview';
+
+// ===== FILTER =====
+function setFilter(f,btn){
+  currentFilter=f;
+  document.querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  renderCourses();
+}
+
+// ===== RENDER COURSES =====
+function renderCourses(){
+  const search=(document.getElementById('course-search')?.value||'').toLowerCase().trim();
+  const enroll=getEnrollments()[myKey]||{};
+  const fac_colors={sci:'rgba(6,182,212,0.08)',eng:'rgba(139,92,246,0.08)',biz:'rgba(245,158,11,0.08)',arts:'rgba(236,72,153,0.08)'};
+  const fac_borders={sci:'rgba(6,182,212,0.25)',eng:'rgba(139,92,246,0.25)',biz:'rgba(245,158,11,0.25)',arts:'rgba(236,72,153,0.25)'};
+  const filtered=COURSES.filter(c=>{
+    const ms=!search||(c.name.toLowerCase().includes(search)||c.code.toLowerCase().includes(search)||c.lecturer.toLowerCase().includes(search)||c.tags.some(t=>t.toLowerCase().includes(search)));
+    const mf=currentFilter==='all'||(currentFilter==='enrolled'&&enroll[c.id]==='enrolled')||(currentFilter==='interested'&&enroll[c.id]==='interested')||c.faculty===currentFilter;
+    return ms&&mf;
+  });
+  const grid=document.getElementById('courses-grid');
+  document.getElementById('course-count').textContent=filtered.length+' course'+(filtered.length!==1?'s':'');
+  if(!filtered.length){grid.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:2.5rem;color:#334155;font-size:0.9rem">No courses found matching your search or filter.</div>';return;}
+  grid.innerHTML=filtered.map(c=>{
+    const st=enroll[c.id]||'none';
+    const bg=st==='enrolled'?'rgba(16,185,129,0.07)':st==='interested'?'rgba(245,158,11,0.07)':(fac_colors[c.faculty]||'rgba(255,255,255,0.04)');
+    const bd=st==='enrolled'?'rgba(16,185,129,0.4)':st==='interested'?'rgba(245,158,11,0.4)':(fac_borders[c.faculty]||'rgba(255,255,255,0.08)');
+    return`<div class="course-card ${st!=='none'?st:''}" style="background:${bg};border-color:${bd}" onclick="openCourse('${c.id}')">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.6rem">
+        <span style="font-family:monospace;font-size:0.75rem;color:#60c8ff;font-weight:600">${c.code}</span>
+        <span class="badge bb" style="font-size:0.6rem;margin-left:0.5rem;flex-shrink:0">Lv ${c.level} · ${c.credits} cr</span>
+      </div>
+      <div style="font-size:0.9rem;font-weight:600;margin-bottom:0.3rem;line-height:1.3;padding-right:${st!=='none'?'5rem':'0'}">${c.name}</div>
+      <div style="font-size:0.75rem;color:#94a3b8;margin-bottom:0.6rem">${c.lecturer}</div>
+      <div style="display:flex;gap:0.3rem;flex-wrap:wrap;margin-bottom:0.75rem">${c.tags.slice(0,2).map(t=>`<span style="background:rgba(255,255,255,0.06);color:#94a3b8;border:1px solid rgba(255,255,255,0.09);border-radius:20px;font-size:0.6rem;font-weight:600;padding:0.12rem 0.45rem;text-transform:uppercase;letter-spacing:0.04em">${t}</span>`).join('')}</div>
+      <div style="font-size:0.75rem;color:#475569;margin-bottom:0.875rem;line-height:1.55">${c.description.slice(0,105)}…</div>
+      <div style="display:flex;gap:0.4rem">
+        <button class="btn btn-o" style="flex:1;font-size:0.72rem;padding:0.35rem 0.5rem" onclick="event.stopPropagation();openCourse('${c.id}')">Details</button>
+        <button class="btn ${st==='enrolled'?'btn-r':'btn-g'}" style="font-size:0.72rem;padding:0.35rem 0.75rem" onclick="event.stopPropagation();toggleEnroll('${c.id}')">${st==='enrolled'?'Unenrol':'Enrol'}</button>
+        <button class="btn btn-o" style="font-size:0.9rem;padding:0.35rem 0.65rem;line-height:1" title="${st==='interested'?'Remove interest':'Mark interested'}" onclick="event.stopPropagation();toggleInterest('${c.id}')">${st==='interested'?'★':'☆'}</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ===== ENROL / INTEREST =====
+function toggleEnroll(id){
+  const e=getEnrollments();
+  if(!e[myKey])e[myKey]={};
+  const cur=e[myKey][id]||'none';
+  const c=COURSES.find(x=>x.id===id);
+  if(cur==='enrolled'){delete e[myKey][id];showNotif('Unenrolled from '+c?.name);}
+  else{e[myKey][id]='enrolled';showNotif('✅ Enrolled in '+c?.name);}
+  saveEnrollments(e);
+  renderCourses();
+  if(currentCourse&&currentCourse.id===id)refreshModalFooter(id);
+}
+function toggleInterest(id){
+  const e=getEnrollments();
+  if(!e[myKey])e[myKey]={};
+  const cur=e[myKey][id]||'none';
+  const c=COURSES.find(x=>x.id===id);
+  if(cur==='interested'){delete e[myKey][id];showNotif('Removed from interested list');}
+  else if(cur==='enrolled'){showNotif('Already enrolled — unenrol first to mark as interested');return;}
+  else{e[myKey][id]='interested';showNotif('★ Added to interested: '+c?.name);}
+  saveEnrollments(e);
+  renderCourses();
+  if(currentCourse&&currentCourse.id===id)refreshModalFooter(id);
+}
+
+// ===== COURSE MODAL =====
+function openCourse(id){
+  const c=COURSES.find(x=>x.id===id);
+  if(!c)return;
+  currentCourse=c;
+  const FC={sci:'#06b6d4',eng:'#8b5cf6',biz:'#f59e0b',arts:'#ec4899'};
+  const FL={sci:'Applied Sciences',eng:'Engineering',biz:'Business School',arts:'Creative Arts'};
+  const fcol=FC[c.faculty]||'#94a3b8';
+  document.getElementById('modal-course-badge').innerHTML=`<span class="badge" style="background:${fcol}22;color:${fcol};border:1px solid ${fcol}55;font-size:0.65rem">${FL[c.faculty]||c.dept}</span>`;
+  document.getElementById('modal-course-name').textContent=c.code+' — '+c.name;
+  document.getElementById('modal-course-meta').textContent=c.lecturer+' · Level '+c.level+' · '+c.credits+' Credit Hours';
+  document.getElementById('modal-course-tags').innerHTML=c.tags.map(t=>`<span class="badge" style="background:rgba(255,255,255,0.06);color:#94a3b8;border:1px solid rgba(255,255,255,0.1);font-size:0.62rem">${t}</span>`).join('');
+  document.getElementById('modal-description').textContent=c.description;
+  document.getElementById('modal-lecturer').textContent=c.lecturer;
+  document.getElementById('modal-credits').textContent=c.credits+' credit hours';
+  document.getElementById('modal-assessment').textContent=c.assessment;
+  document.getElementById('modal-schedule').textContent=c.schedule;
+  document.getElementById('modal-outcomes').innerHTML=c.outcomes.map(o=>`<div style="display:flex;gap:0.5rem;margin-bottom:0.5rem;font-size:0.82rem;align-items:flex-start"><span style="color:#34d399;flex-shrink:0;margin-top:1px">✓</span><span>${o}</span></div>`).join('');
+  document.getElementById('modal-syllabus').innerHTML=c.syllabus.map(s=>`<div class="syllabus-week"><div class="syllabus-week-num">${s.week}</div><div class="syllabus-topic">${s.topic}</div><div class="syllabus-detail">${s.detail}</div></div>`).join('');
+  const enroll=getEnrollments()[myKey]||{};
+  document.getElementById('modal-prereqs').innerHTML=c.prereqs.length?c.prereqs.map(p=>{
+    const pc=COURSES.find(x=>x.id===p);
+    const done=(enroll[p]||'none')==='enrolled';
+    return`<div style="display:flex;align-items:center;justify-content:space-between;padding:0.7rem;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:10px;margin-bottom:0.5rem"><div><div style="font-size:0.83rem;font-weight:500">${p}${pc?' — '+pc.name:''}</div><div style="font-size:0.72rem;color:#475569;margin-top:2px">${pc?.dept||''}</div></div><span class="badge ${done?'bg':'br'}">${done?'✓ Complete':'Required'}</span></div>`;
+  }).join(''):`<div style="text-align:center;color:#334155;padding:1.5rem;font-size:0.85rem">✅ No prerequisites — open to eligible students</div>`;
+  document.getElementById('modal-resources').innerHTML=c.resources.map(r=>`<div style="display:flex;align-items:center;justify-content:space-between;padding:0.7rem;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:10px;margin-bottom:0.5rem"><div style="display:flex;align-items:center;gap:0.65rem"><span style="font-size:1.1rem">${r.endsWith('.pdf')?'📄':r.endsWith('.zip')?'📦':'📁'}</span><div><div style="font-size:0.82rem">${r}</div><div style="font-size:0.7rem;color:#475569">${r.endsWith('.pdf')?'PDF Document':r.endsWith('.zip')?'ZIP Archive':'Document'}</div></div></div><button class="btn btn-p" style="font-size:0.7rem;padding:0.3rem 0.8rem;flex-shrink:0" onclick="downloadFile('${r}')">⬇ Download</button></div>`).join('');
+  refreshModalFooter(id);
+  switchTab('overview');
+  document.getElementById('course-modal').classList.add('open');
+}
+function refreshModalFooter(id){
+  const st=(getEnrollments()[myKey]||{})[id]||'none';
+  const es=document.getElementById('modal-enroll-status');
+  if(st==='enrolled')es.innerHTML='<div class="gc green" style="padding:0.65rem;font-size:0.8rem;margin-bottom:0.5rem">✅ You are enrolled in this course. View your progress in <strong>My Courses</strong>.</div>';
+  else if(st==='interested')es.innerHTML='<div class="gc gold" style="padding:0.65rem;font-size:0.8rem;margin-bottom:0.5rem">★ Marked as interested. Click Enrol to officially register.</div>';
+  else es.innerHTML='';
+  document.getElementById('modal-footer-btns').innerHTML=`
+    <button class="btn btn-o" style="flex:1" onclick="downloadFile('${currentCourse?.code||''}_Syllabus.pdf')">📥 Syllabus</button>
+    <button class="btn ${st==='enrolled'?'btn-r':'btn-g'}" style="flex:1" onclick="toggleEnroll('${id}')">${st==='enrolled'?'Unenrol':'Enrol in Course'}</button>
+    <button class="btn btn-o" style="font-size:1rem;padding:0.5rem 0.75rem" onclick="toggleInterest('${id}')" title="${st==='interested'?'Remove interest':'Mark interested'}">${st==='interested'?'★':'☆'}</button>
+  `;
+}
+function switchTab(tab){
+  activeTab=tab;
+  ['overview','syllabus','prereqs','resources'].forEach(t=>{
+    const el=document.getElementById('tab-'+t);
+    const btn=document.getElementById('mtab-'+t);
+    if(el) el.style.display=t===tab?'block':'none';
+    if(btn) btn.classList.toggle('active',t===tab);
+  });
+}
+function downloadFile(filename){
+  const c=currentCourse;
+  if(!c){showNotif('📥 Downloading: '+filename);return;}
+  const content=`KUMASI TECHNICAL UNIVERSITY (KsTU)
+COURSE DOCUMENT: ${c.code} — ${c.name}
+${'='.repeat(60)}
+DEPARTMENT:   ${c.dept}
+LECTURER:     ${c.lecturer}
+CREDIT HOURS: ${c.credits}
+LEVEL:        ${c.level}
+ASSESSMENT:   ${c.assessment}
+SCHEDULE:     ${c.schedule}
+
+COURSE DESCRIPTION
+${'-'.repeat(40)}
+${c.description}
+
+LEARNING OUTCOMES
+${'-'.repeat(40)}
+${c.outcomes.map((o,i)=>`${i+1}. ${o}`).join('\n')}
+
+PREREQUISITES
+${'-'.repeat(40)}
+${c.prereqs.length?c.prereqs.join(', '):'None — open to eligible students'}
+
+WEEKLY SYLLABUS
+${'-'.repeat(40)}
+${c.syllabus.map(s=>`${s.week}:\n  Topic: ${s.topic}\n  Content: ${s.detail}`).join('\n\n')}
+
+COURSE RESOURCES
+${'-'.repeat(40)}
+${c.resources.join('\n')}
+
+${'='.repeat(60)}
+Generated by CampusIQ — Powered by Papi
+Kumasi Technical University, 2026`;
+  const blob=new Blob([content],{type:'text/plain;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download=filename.replace(/\.(pdf|zip)$/i,'.txt');
+  document.body.appendChild(a);a.click();
+  document.body.removeChild(a);URL.revokeObjectURL(url);
+  showNotif('📥 Downloaded: '+filename);
+}
+function closeModal(){
+  document.getElementById('course-modal').classList.remove('open');
+  currentCourse=null;
+}
+document.getElementById('course-modal').addEventListener('click',e=>{if(e.target.id==='course-modal')closeModal();});
+
+// ===== MY COURSES =====
+function renderMyCourses(){
+  const e=getEnrollments()[myKey]||{};
+  const enrolled=COURSES.filter(c=>e[c.id]==='enrolled');
+  const interested=COURSES.filter(c=>e[c.id]==='interested');
+  const totalCredits=enrolled.reduce((s,c)=>s+c.credits,0);
+  const pct=enrolled.length===0?0:Math.min(100,Math.round(enrolled.length/COURSES.length*100*4));
+  document.getElementById('enrolled-count').textContent=enrolled.length;
+  document.getElementById('interested-count').textContent=interested.length;
+  document.getElementById('credits-count').textContent=totalCredits;
+  document.getElementById('progress-pct').textContent=pct+'%';
+  document.getElementById('ring-pct').textContent=pct+'%';
+  const circ=document.getElementById('prog-ring-circle');
+  if(circ) circ.style.strokeDashoffset=String(314-(314*pct/100));
+  // Enrolled list
+  const el=document.getElementById('enrolled-list');
+  el.innerHTML=!enrolled.length
+    ?'<div style="text-align:center;color:#334155;padding:2rem;font-size:0.85rem">No enrolled courses yet.<br><button class="btn btn-p" style="margin-top:0.75rem;font-size:0.8rem" onclick="showSection(\'courses-section\',0)">Browse Courses →</button></div>'
+    :enrolled.map(c=>`<div class="my-course-item">
+      <div class="course-icon-circle" style="background:linear-gradient(135deg,rgba(59,130,246,0.25),rgba(6,182,212,0.15));border:1px solid rgba(59,130,246,0.3)">📚</div>
+      <div style="flex:1;min-width:0">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.5rem;flex-wrap:wrap">
+          <div><div style="font-size:0.87rem;font-weight:600">${c.name}</div><div style="font-size:0.73rem;color:#94a3b8;margin-top:2px">${c.code} · ${c.lecturer} · ${c.credits} cr</div></div>
+          <span class="badge bg">✓ Enrolled</span>
+        </div>
+        <div style="font-size:0.72rem;color:#475569;margin-top:4px">📅 ${c.schedule}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:0.3rem;flex-shrink:0">
+        <button class="btn btn-o" style="font-size:0.7rem;padding:0.28rem 0.7rem" onclick="openCourse('${c.id}')">Details</button>
+        <button class="btn btn-r" style="font-size:0.7rem;padding:0.28rem 0.7rem" onclick="toggleEnroll('${c.id}');renderMyCourses()">Unenrol</button>
+      </div>
+    </div>`).join('');
+  // Deadlines
+  const dl=document.getElementById('deadlines-list');
+  if(!enrolled.length){dl.innerHTML='<div style="font-size:0.8rem;color:#334155;text-align:center;padding:1rem">Enrol in courses to see deadlines</div>';}
+  else{
+    const DEADLINES=[{name:'CPT 301 — Assignment 3',date:'Tomorrow, 11:59 PM',color:'#ef4444'},{name:'MAT 201 — Mid-Sem Test',date:'June 18, 2026',color:'#f59e0b'},{name:'CPT 305 — Project Proposal',date:'June 22, 2026',color:'#3b82f6'},{name:'Final Exams Begin',date:'July 14, 2026',color:'#8b5cf6'}];
+    dl.innerHTML=DEADLINES.slice(0,Math.max(2,enrolled.length+1)).map(d=>`<div style="display:flex;gap:0.6rem;align-items:flex-start;padding:0.5rem 0;border-bottom:1px solid rgba(255,255,255,0.05)"><div style="width:4px;height:4px;border-radius:50%;background:${d.color};margin-top:7px;flex-shrink:0"></div><div style="flex:1"><div style="font-size:0.8rem">${d.name}</div><div style="font-size:0.72rem;color:${d.color};margin-top:2px">${d.date}</div></div></div>`).join('');
+  }
+  // Interested list
+  const il=document.getElementById('interested-list');
+  il.innerHTML=!interested.length
+    ?'<div style="text-align:center;color:#334155;padding:1.5rem;font-size:0.85rem">No courses saved. Click ☆ on any course to save it here.</div>'
+    :interested.map(c=>`<div class="my-course-item" style="border-color:rgba(245,158,11,0.25);background:rgba(245,158,11,0.04)">
+      <div class="course-icon-circle" style="background:linear-gradient(135deg,rgba(245,158,11,0.25),rgba(239,68,68,0.15));border:1px solid rgba(245,158,11,0.3)">★</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:0.87rem;font-weight:600">${c.name}</div>
+        <div style="font-size:0.73rem;color:#94a3b8;margin-top:2px">${c.code} · ${c.lecturer} · Level ${c.level}</div>
+        <div style="font-size:0.72rem;color:#475569;margin-top:4px">Prerequisites: ${c.prereqs.length?c.prereqs.join(', '):'None'}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:0.3rem;flex-shrink:0">
+        <button class="btn btn-g" style="font-size:0.7rem;padding:0.28rem 0.7rem" onclick="toggleEnroll('${c.id}');renderMyCourses()">Enrol</button>
+        <button class="btn btn-r" style="font-size:0.7rem;padding:0.28rem 0.7rem" onclick="toggleInterest('${c.id}');renderMyCourses()">Remove</button>
+      </div>
+    </div>`).join('');
+}
+
+// ===== LOCATION =====
+let sharingActive=false;
+let myPos={x:251,y:242};
+let locationInterval=null;
+let hoveredStudent=null;
+
+const SIM_STUDENTS=[
+  {id:'s1',name:'Abena T.',prog:'Engineering',x:241,y:78,color:'#10b981'},
+  {id:'s2',name:'Kofi M.',prog:'Business School',x:105,y:235,color:'#10b981'},
+  {id:'s3',name:'Akua S.',prog:'Applied Sciences',x:280,y:242,color:'#10b981'},
+  {id:'s4',name:'Kwaku F.',prog:'Applied Sciences',x:230,y:220,color:'#10b981'},
+  {id:'s5',name:'Ama O.',prog:'Health Sciences (Library)',x:390,y:82,color:'#f59e0b'},
+  {id:'l1',name:'Dr. Mensah K.',prog:'Lecturer',x:251,y:215,color:'#f59e0b'},
+];
+
+function loadPrivacyControls(){
+  const p=getPrivacy();
+  ['share','name','exact','friends'].forEach(k=>{
+    const t=document.getElementById('toggle-'+k);
+    if(t) t.classList.toggle('on',!!p[k]);
+  });
+  updateSharingStatus();
+  renderBusyAreas();
+  renderOnlineStudents();
+}
+function togglePrivacy(key){
+  const p=getPrivacy();
+  p[key]=!p[key];
+  savePrivacy(p);
+  const t=document.getElementById('toggle-'+key);
+  if(t) t.classList.toggle('on',p[key]);
+  updateSharingStatus();
+  if(key==='share'&&!p[key]) stopSharing();
+}
+function updateSharingStatus(){
+  const p=getPrivacy();
+  const badge=document.getElementById('sharing-badge');
+  const btn=document.getElementById('share-main-btn');
+  const txt=document.getElementById('sharing-status-text');
+  if(!badge||!btn||!txt)return;
+  if(sharingActive&&p.share){
+    badge.textContent='● Sharing Live';badge.className='badge bg';
+    btn.textContent='✓ Sharing Active';
+    txt.innerHTML=`📍 Your location is <strong style="color:#34d399">LIVE</strong> on the campus map. ${p.name?'Your name is visible.':'Name hidden.'} ${p.exact?'Exact location shown.':'Building-level only.'} ${p.friends?'Visible to connected students only.':'Visible to all sharing students.'}`;
+  }else{
+    badge.textContent='Sharing Off';badge.className='badge bc';
+    btn.textContent='Enable Location Sharing';
+    txt.innerHTML=`📍 Location sharing is <strong style="color:#fca5a5">OFF</strong>. You are invisible on the campus map.`;
+  }
+}
+function activateSharing(){
+  sharingActive=true;
+  const p=getPrivacy();p.share=true;savePrivacy(p);
+  document.getElementById('toggle-share').classList.add('on');
+  showNotif('📍 Location sharing enabled — you are now visible on the campus map');
+  updateSharingStatus();
+  renderMap();
+  if(locationInterval) clearInterval(locationInterval);
+  locationInterval=setInterval(()=>{
+    myPos.x=Math.max(55,Math.min(510,myPos.x+Math.round((Math.random()-0.5)*6)));
+    myPos.y=Math.max(45,Math.min(305,myPos.y+Math.round((Math.random()-0.5)*6)));
+    updateMyMarker();
+  },2500);
+}
+function stopSharing(){
+  sharingActive=false;
+  const p=getPrivacy();p.share=false;savePrivacy(p);
+  document.getElementById('toggle-share').classList.remove('on');
+  const m=document.getElementById('my-marker');
+  if(m) m.style.display='none';
+  if(locationInterval){clearInterval(locationInterval);locationInterval=null;}
+  showNotif('📍 Location sharing stopped. You are now invisible.');
+  updateSharingStatus();
+  updateMapCounts();
+}
+function updateMyMarker(){
+  const m=document.getElementById('my-marker');
+  if(!m)return;
+  m.setAttribute('transform',`translate(${myPos.x},${myPos.y})`);
+  m.style.display='block';
+}
+function renderMap(){
+  const layer=document.getElementById('students-layer');
+  if(!layer)return;
+  layer.innerHTML=SIM_STUDENTS.map(s=>`
+    <g id="smarker-${s.id}" transform="translate(${s.x},${s.y})" style="cursor:pointer"
+      onmouseenter="showStudentTooltip(event,'${s.name}','${s.prog}')"
+      onmouseleave="hideTooltip()">
+      <circle r="14" fill="${s.color}" opacity="0.15">
+        <animate attributeName="r" values="7;18;7" dur="${1.4+Math.random()*0.8}s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.3;0;0.3" dur="${1.4+Math.random()*0.8}s" repeatCount="indefinite"/>
+      </circle>
+      <circle r="6" fill="${s.color}" stroke="#fff" stroke-width="1.5"/>
+      <text text-anchor="middle" fill="${s.color}" font-size="7.5" font-family="Exo 2" dy="18" font-weight="500">${s.name.split(' ')[0]}</text>
+    </g>`).join('');
+  if(sharingActive) updateMyMarker();
+  updateMapCounts();
+}
+function updateMapCounts(){
+  const total=SIM_STUDENTS.length+(sharingActive?1:0);
+  const lb=document.getElementById('map-live-badge');
+  const lc=document.getElementById('live-count');
+  if(lb) lb.textContent=total+' student'+(total!==1?'s':'')+' visible';
+  if(lc) lc.textContent=total+' student'+(total!==1?'s':'');
+}
+
+// Tooltip using fixed positioning relative to viewport
+function showStudentTooltip(e,name,prog){
+  const tt=document.getElementById('map-tooltip');
+  if(!tt)return;
+  tt.innerHTML=`<strong style="color:#f0f4ff">${name}</strong><br><span style="color:#94a3b8;font-size:0.72rem">${prog}</span><br><span style="color:#34d399;font-size:0.68rem">● Online · On campus now</span>`;
+  tt.style.display='block';
+  const x=e.clientX+14;
+  const y=e.clientY-20;
+  tt.style.left=Math.min(x,window.innerWidth-160)+'px';
+  tt.style.top=Math.max(y,8)+'px';
+}
+function hideTooltip(){
+  const tt=document.getElementById('map-tooltip');
+  if(tt) tt.style.display='none';
+}
+function mapMouseMove(e){
+  // Keep tooltip visible while moving over map, re-position
+  const tt=document.getElementById('map-tooltip');
+  if(tt&&tt.style.display==='block'){
+    tt.style.left=Math.min(e.clientX+14,window.innerWidth-160)+'px';
+    tt.style.top=Math.max(e.clientY-20,8)+'px';
+  }
+}
+
+function renderOnlineStudents(){
+  const list=document.getElementById('online-students-list');
+  if(!list)return;
+  list.innerHTML=SIM_STUDENTS.map(s=>`<div style="display:flex;align-items:center;gap:0.6rem;padding:0.4rem 0;border-bottom:1px solid rgba(255,255,255,0.05)">
+    <div style="width:8px;height:8px;border-radius:50%;background:${s.color};flex-shrink:0;animation:none"></div>
+    <div style="flex:1"><div style="font-size:0.8rem;font-weight:500">${s.name}</div><div style="font-size:0.7rem;color:#475569">${s.prog}</div></div>
+    <span style="font-size:0.68rem;color:#34d399">● Live</span>
+  </div>`).join('');
+}
+
+function renderBusyAreas(){
+  const AREAS=[
+    {name:'Applied Sciences',students:4,level:'Busy',color:'#ef4444'},
+    {name:'Library',students:8,level:'Very Busy',color:'#f59e0b'},
+    {name:'Engineering Block',students:3,level:'Moderate',color:'#3b82f6'},
+    {name:'Cafeteria',students:12,level:'Very Busy',color:'#ef4444'},
+    {name:'Business School',students:2,level:'Quiet',color:'#10b981'},
+    {name:'Sports Field',students:6,level:'Busy',color:'#f59e0b'},
+  ];
+  const ba=document.getElementById('busy-areas');
+  if(!ba)return;
+  ba.innerHTML=AREAS.map(a=>`<div style="display:flex;align-items:center;justify-content:space-between;padding:0.42rem 0;border-bottom:1px solid rgba(255,255,255,0.05)">
+    <span style="font-size:0.8rem">${a.name}</span>
+    <div style="display:flex;align-items:center;gap:0.5rem">
+      <span style="font-size:0.72rem;color:#475569">${a.students} students</span>
+      <span style="background:rgba(0,0,0,0.25);color:${a.color};border:1px solid ${a.color}44;border-radius:20px;font-size:0.6rem;font-weight:600;padding:0.12rem 0.45rem;text-transform:uppercase;letter-spacing:0.04em">${a.level}</span>
+    </div>
+  </div>`).join('');
+}
+
+// ===== NOTIFICATIONS =====
+let notifTimer=null;
+function showNotif(msg,duration=3200){
+  const n=document.getElementById('notif-popup');
+  if(!n)return;
+  n.textContent=msg;n.style.display='block';
+  if(notifTimer) clearTimeout(notifTimer);
+  notifTimer=setTimeout(()=>{n.style.display='none';},duration);
+}
+
+// ===== INIT =====
+renderCourses();
+renderOnlineStudents();
+renderBusyAreas();
+renderMap();
+loadPrivacyControls();
+</script>
+</body>
+</html>
